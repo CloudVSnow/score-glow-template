@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.cache/
+public/generated/
+src/generated.ts
+out/
+/input/*
+!/input/.gitkeep

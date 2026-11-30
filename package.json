@@ -1,0 +1,28 @@
+{
+  "name": "score-glow-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/workflow.mjs setup",
+    "doctor": "node scripts/workflow.mjs doctor",
+    "demo": "node scripts/workflow.mjs demo",
+    "make": "node scripts/workflow.mjs make",
+    "watch": "node scripts/workflow.mjs watch",
+    "build:video": "node scripts/workflow.mjs build",
+    "dev": "remotion studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.539",
+    "verovio": "6.4.1"
+  },
+  "devDependencies": {
+    "@remotion/cli": "4.0.539",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}
