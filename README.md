@@ -4,6 +4,18 @@
 
 [下载原创示例《Evening Walk》](https://github.com/CloudVSnow/score-glow-template/releases/download/v0.1.0/evening-walk.mp4) · [Agent 复现指南](AGENTS.md)
 
+## 直接交给 Agent
+
+把仓库地址和下面这句话发给能访问本地文件、运行终端的 Agent。无需提前安装任何 Agent 技能。
+
+> 请用 https://github.com/CloudVSnow/score-glow-template 制作《月光》的钢琴光球动画。先读 README 和 AGENTS.md，检查环境和素材，能做的步骤直接做。缺什么再问我，最后给我成片。
+
+接下来用对话回答 Agent 的问题即可。有可用钢琴 MIDI 就发文件或本地路径。只有曲名时，Agent 会先找可用版本，找不到再请你提供 MIDI。模板用 MIDI 自动合成钢琴音轨、排五线谱和生成光球动画。
+
+如果当前聊天没有终端权限，请把同一句话发给有本地终端的 Agent。Agent 会在发现缺少系统工具时说明要安装哪一项。项目依赖、浏览器下载和渲染由 Agent 在项目目录执行。
+
+## 手动快速启动
+
 安装下方系统依赖，并配置 FluidSynth 和 SoundFont 后，在仓库根目录运行：
 
 ```bash
@@ -52,7 +64,7 @@ $env:SOUNDFONT_PATH = (Resolve-Path 'usr/share/sounds/sf2/TimGM6mb.sf2').Path
 
 ## 从零跑示例
 
-`npm ci` 安装仓库锁定的本地 Remotion 4.0.539、Remotion CLI、React 和 Verovio 6.4.1。无需全局 Remotion。首次运行需要网络以下载 npm 依赖、Python 依赖及浏览器。`setup` 会在仓库内创建 `.venv`，安装 Mido 1.3.3 和 packaging 25.0，并调用项目内 Remotion CLI 的 `browser ensure` 获取 Chrome Headless Shell。`doctor` 验证工具、音色、Python 环境和浏览器。
+`npm ci` 安装仓库锁定的本地 Remotion 4.0.539、Remotion CLI、React 和 Verovio 6.4.1。无需全局 Remotion。首次运行需要网络以下载 npm 依赖、Python 依赖及浏览器。`setup` 会在仓库内创建 `.venv`，安装 Mido 1.3.3 和 packaging 25.0，并调用项目内 Remotion CLI 的 `browser ensure` 获取 Chrome Headless Shell。`doctor` 一次列出缺少的工具、音色和项目环境，必要项齐全后再检查浏览器。安装 Node.js 后，可在执行 `npm ci` 前用 `node scripts/workflow.mjs doctor` 检查。
 
 `demo` 用代码现场生成原创钢琴练习曲《Evening Walk》的 MIDI，排版两行五线谱，合成纯钢琴音频，并导出 `out/evening-walk.mp4`。使用 ffprobe 检查 1920×1080、60 fps、预期帧数和音频时长。
 

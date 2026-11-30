@@ -29,13 +29,28 @@ function run(executable, args, capture = false) {
 }
 
 function checkSystem() {
+  const missing = [];
   const major = Number(process.versions.node.split('.')[0]);
-  if (major < 22) throw new Error('Install Node.js 22 or newer. Node 24 is the tested baseline.');
-  for (const [exe, flag] of [[python, '--version'], [fluid, '--version'], [ffmpeg, '-version'], [probe, '-version']]) {
-    console.log(run(exe, [flag], true).split(/\r?\n/)[0]);
+  if (major < 22) missing.push('Node.js: install Node.js 22 or newer (24 is the tested baseline).');
+  const commands = [
+    {name: 'Python', exe: python, flag: '--version', setting: 'PYTHON'},
+    {name: 'FluidSynth', exe: fluid, flag: '--version', setting: 'FLUIDSYNTH_PATH'},
+    {name: 'FFmpeg', exe: ffmpeg, flag: '-version', setting: 'FFMPEG_PATH'},
+    {name: 'ffprobe', exe: probe, flag: '-version', setting: 'FFPROBE_PATH'},
+  ];
+  for (const {name, exe, flag, setting} of commands) {
+    const result = spawnSync(exe, [flag], {encoding: 'utf8', timeout: 8000, windowsHide: true});
+    if (result.status === 0 && !result.error) {
+      console.log(result.stdout.trim().split(/\r?\n/)[0]);
+    } else {
+      missing.push(`${name}: install it or set ${setting} to its executable's absolute path.`);
+    }
   }
-  if (!soundfont || !existsSync(resolve(soundfont))) throw new Error('Set SOUNDFONT_PATH to the absolute path of your piano .sf2 file.');
-  if (!existsSync(cli)) throw new Error('Project dependencies are missing. Run npm ci first.');
+  if (!soundfont || !statSync(resolve(soundfont), {throwIfNoEntry: false})?.isFile()) {
+    missing.push('Piano SoundFont: set SOUNDFONT_PATH to the absolute path of an installed .sf2 file.');
+  }
+  if (!existsSync(cli)) missing.push('Project dependencies: run npm ci.');
+  return missing;
 }
 
 function ensureBrowser() {
@@ -123,17 +138,24 @@ try {
   mkdirSync(tmp, {recursive: true});
   const [command, ...args] = process.argv.slice(2);
   if (!['setup', 'doctor', 'demo', 'make', 'watch', 'build'].includes(command)) throw new Error('Use setup, doctor, demo, make, watch, or build.');
-  checkSystem();
+  const missing = checkSystem();
+  if (command !== 'setup') {
+    try {
+      checkPython();
+    } catch {
+      missing.push('Project Python environment: run npm run setup after installing the system tools.');
+    }
+  }
+  if (missing.length) throw new Error(`Setup needed:\n- ${missing.join('\n- ')}\nSee the system dependencies in README.md.`);
   if (command === 'setup') {
     run(python, ['-m', 'venv', '.venv']);
     run(venv, ['-m', 'pip', 'install', '-r', 'requirements.txt']);
     ensureBrowser();
+  } else if (command === 'doctor') {
+    ensureBrowser();
+    console.log('All dependencies are ready.');
   } else {
-    checkPython();
-    if (command === 'doctor') {
-      ensureBrowser();
-      console.log('All dependencies are ready.');
-    } else if (command === 'demo') {
+    if (command === 'demo') {
       const midi = join(root, '.cache', 'demo.mid');
       run(venv, ['scripts/make-demo.py', midi]);
       build(midi, 'Evening Walk', join(root, 'out', 'evening-walk.mp4'),
