@@ -2,6 +2,8 @@
 
 把双手钢琴 MIDI 变成带声音的五线谱动画。每个起奏音符对应一颗光球，左手暖金色，右手淡紫色。镜头顺着谱行移动，曲名使用操作系统可用的手写样式字体，最终回退到系统默认的 cursive 字体。
 
+[![《Evening Walk》示例画面，紫色和金色光球点亮斜俯拍的钢琴谱](docs/evening-walk-preview.png)](https://github.com/CloudVSnow/score-glow-template/releases/download/v0.1.0/evening-walk.mp4)
+
 [下载原创示例《Evening Walk》](https://github.com/CloudVSnow/score-glow-template/releases/download/v0.1.0/evening-walk.mp4) · [Agent 复现指南](AGENTS.md)
 
 ## 直接交给 Agent
