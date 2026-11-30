@@ -2,6 +2,19 @@
 
 把双手钢琴 MIDI 变成带声音的五线谱动画。每个起奏音符对应一颗光球，左手暖金色，右手淡紫色。镜头顺着谱行移动，曲名使用操作系统可用的手写样式字体，最终回退到系统默认的 cursive 字体。
 
+[下载原创示例《Evening Walk》](https://github.com/CloudVSnow/score-glow-template/releases/download/v0.1.0/evening-walk.mp4) · [Agent 复现指南](AGENTS.md)
+
+安装下方系统依赖，并配置 FluidSynth 和 SoundFont 后，在仓库根目录运行：
+
+```bash
+npm ci
+npm run setup
+npm run doctor
+npm run demo
+```
+
+用自己的曲子时，把 `.mid` 放进 `input/`，运行 `npm run make`，成片写到 `out/`。
+
 ## 系统依赖
 
 Windows x64 已实测。测试基准为 Node.js 24.22.1、npm 11.19.1、Python 3.13.16、FluidSynth 2.6.3 和 FFmpeg 9.0.2。macOS 和 Linux 可按同一接口安装依赖，需要自行跑通 demo 验证。
@@ -38,15 +51,6 @@ $env:SOUNDFONT_PATH = (Resolve-Path 'usr/share/sounds/sf2/TimGM6mb.sf2').Path
 ```
 
 ## 从零跑示例
-
-在仓库根目录运行：
-
-```bash
-npm ci
-npm run setup
-npm run doctor
-npm run demo
-```
 
 `npm ci` 安装仓库锁定的本地 Remotion 4.0.539、Remotion CLI、React 和 Verovio 6.4.1。无需全局 Remotion。首次运行需要网络以下载 npm 依赖、Python 依赖及浏览器。`setup` 会在仓库内创建 `.venv`，安装 Mido 1.3.3 和 packaging 25.0，并调用项目内 Remotion CLI 的 `browser ensure` 获取 Chrome Headless Shell。`doctor` 验证工具、音色、Python 环境和浏览器。
 
